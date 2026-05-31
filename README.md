@@ -113,6 +113,8 @@ The Quarto report includes the age-adjusted forest plots for the continuous and 
 - The Quarto report is deployed with GitHub Actions to GitHub Pages.
 - The notebook remains the main analysis workspace, while the Quarto report is the presentation layer.
 
+For complete environment and reproducibility details, see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
 ## Explore The Project
 
 - [Main notebook](notebooks/generate_public_health_summary_table.ipynb)

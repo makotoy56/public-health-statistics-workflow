@@ -21,6 +21,8 @@ This Quarto report is the stakeholder-facing presentation layer for the project.
 
 The workflow is intentionally reproducible and local: generated outputs are written to `outputs/`, while raw data remain outside Git. The report summarizes crude comparisons, age-adjusted sensitivity analyses, and an exploratory sex-by-age interaction check without changing the underlying calculations.
 
+For complete environment and reproducibility details, see [REPRODUCIBILITY.md](https://github.com/makotoy56/public-health-statistics-workflow/blob/main/REPRODUCIBILITY.md).
+
 # Analytic Objective
 
 The aim of this analysis is to describe how a small set of public-health measures differs between Male and Female participants, then check whether those differences persist after age-group adjustment. A secondary goal is to explore whether sex differences vary across age groups.

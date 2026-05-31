@@ -30,6 +30,16 @@ This project demonstrates a reproducible workflow for descriptive public-health 
 - binary public-health cutoff indicators
 - local workbook excluded from Git
 
+## Methods At A Glance
+
+| Analysis | Purpose |
+| --- | --- |
+| Descriptive Statistics | Summarize participant characteristics and public-health measures |
+| Age Adjustment | Account for broad age-group differences in sex-associated comparisons |
+| Linear Regression | Evaluate continuous outcomes after categorical age-group adjustment |
+| Logistic Regression | Evaluate binary public-health cutoff indicators after categorical age-group adjustment |
+| Forest Plots | Visualize adjusted effect estimates and uncertainty across outcomes |
+
 ## Executive Summary
 
 - The analytic sample included 845 participants, with 437 Male and 408 Female participants.
@@ -104,6 +114,18 @@ This exploratory figure checks whether sex-associated patterns vary across age g
 - Exploratory sex-by-age interaction models to assess possible subgroup heterogeneity
 
 The Quarto report includes the age-adjusted forest plots for the continuous and binary outcomes. See the report source for the full presentation of those model-based figures.
+
+## Data Provenance And Governance
+
+This project uses a local educational public-health statistics workbook supplied outside the repository.
+
+The workbook contains anonymized participant-level variables used for methods demonstration, including sex, age group, cardiometabolic measures, dietary indicators, urinary sodium measures, and derived public-health cutoff indicators.
+
+The raw workbook is not redistributed in this repository because redistribution rights and original source terms are not documented here.
+
+No PHI, clinical source records, credentials, or restricted datasets are included.
+
+The repository provides the analysis code, report source, curated portfolio figures, and reproducibility documentation needed to review the workflow.
 
 ## Reproducibility
 

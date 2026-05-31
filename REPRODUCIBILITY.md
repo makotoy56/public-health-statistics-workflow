@@ -8,7 +8,9 @@ The analytical purpose is to demonstrate spreadsheet-to-reproducible-analysis tr
 
 ## Data Source
 
-The project uses a local public-health statistics workbook stored under `data/` during local analysis. The README describes the analytic dataset as 845 participants with sex, age-group, cardiometabolic, dietary, urinary sodium, and binary public-health cutoff variables.
+This project uses a local educational public-health statistics workbook supplied outside the repository.
+
+The workbook contains anonymized participant-level variables used for methods demonstration, including sex, age group, cardiometabolic measures, dietary indicators, urinary sodium measures, and derived public-health cutoff indicators.
 
 The raw workbook is excluded from Git. Generated outputs under `outputs/` are also excluded from Git. Curated preview figures under `docs/figures/` are tracked for the README and Quarto report.
 
@@ -35,7 +37,7 @@ The workflow is organized as a compact descriptive epidemiology pipeline:
 
 ## Environment Summary
 
-- **Python version**: Python 3.14.5 is recorded in `.venv/pyvenv.cfg` and notebook metadata. The GitHub Actions workflow uses Python 3.14.
+- **Python environment**: Analyses were developed and executed in a local Python virtual environment. The active development environment reports Python 3.14.5. Project dependencies are documented in `requirements.txt` and include pandas, NumPy, SciPy, statsmodels, matplotlib, and openpyxl.
 - **SAS version**: not applicable; this project does not include a SAS workflow.
 - **Quarto version**: 1.9.38 detected locally with `quarto --version`. The GitHub Actions workflow installs Quarto using `quarto-dev/quarto-actions/setup@v2`.
 - **Version control**: Git/GitHub are used for code, documentation, notebook source, report source, curated figures, and GitHub Pages deployment configuration.
@@ -56,7 +58,7 @@ The project dependency file and helper modules indicate use of:
 
 ## AI-Assisted Development
 
-This project was developed using an AI-assisted workflow that included ChatGPT and Codex. These tools were used for implementation support, debugging assistance, code review, documentation refinement, and workflow iteration. Final analytical decisions, statistical interpretation, quality control, and reporting remained under investigator review.
+This project was developed using an AI-assisted workflow that included ChatGPT and Codex. These tools were used for implementation support, debugging assistance, code review, documentation refinement, and workflow iteration. Final workflow design, analytical decisions, statistical interpretation, quality control, and reporting remained under investigator review.
 
 ## Complete Dependency Specification
 

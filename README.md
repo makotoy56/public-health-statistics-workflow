@@ -48,6 +48,7 @@ This project demonstrates a reproducible workflow for descriptive public-health 
 - Age-adjusted models provided a sensitivity analysis by accounting for categorical age group.
 - Standardized forest plots make continuous outcomes comparable across different measurement scales.
 - Exploratory sex-by-age interaction analysis was used as a subgroup-pattern check, not as confirmatory evidence.
+- The analysis combines crude comparisons, age-adjusted regression, and exploratory interaction checks within a reproducible public-health workflow.
 - Findings are descriptive and should not be interpreted causally.
 
 ## Skills Demonstrated
@@ -66,7 +67,16 @@ This project demonstrates a reproducible workflow for descriptive public-health 
 - GitHub Pages
 - Reproducible research
 
-## Workflow
+## Workflow Overview
+
+This project follows a spreadsheet-to-reproducible-report workflow:
+
+1. Load a local educational public-health workbook.
+2. Prepare analysis variables and public-health cutoff indicators.
+3. Summarize participant characteristics and crude group comparisons.
+4. Run age-adjusted linear and logistic regression models.
+5. Visualize adjusted estimates with forest plots.
+6. Render the Quarto report and publish it through GitHub Pages.
 
 <img src="docs/figures/workflow_diagram.svg" alt="Workflow overview" width="900">
 

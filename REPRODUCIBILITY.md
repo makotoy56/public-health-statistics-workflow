@@ -37,7 +37,7 @@ The workflow is organized as a compact descriptive epidemiology pipeline:
 
 ## Environment Summary
 
-- **Python environment**: Analyses were developed and executed in a local Python virtual environment. The active development environment reports Python 3.14.5. Project dependencies are documented in `requirements.txt` and include pandas, NumPy, SciPy, statsmodels, matplotlib, and openpyxl.
+- **Python environment**: Analyses are managed with `uv` using `pyproject.toml`, `uv.lock`, and Python 3.12. Project dependencies were converted from `requirements.txt` and include pandas, NumPy, SciPy, statsmodels, matplotlib, openpyxl, Jupyter, ipykernel, and nbconvert.
 - **SAS version**: not applicable; this project does not include a SAS workflow.
 - **Quarto version**: 1.9.38 detected locally with `quarto --version`. The GitHub Actions workflow installs Quarto using `quarto-dev/quarto-actions/setup@v2`.
 - **Version control**: Git/GitHub are used for code, documentation, notebook source, report source, curated figures, and GitHub Pages deployment configuration.
@@ -62,7 +62,7 @@ This project was developed using an AI-assisted workflow that included ChatGPT a
 
 ## Complete Dependency Specification
 
-The project includes `requirements.txt`. Dependencies are listed without exact version pins.
+The project includes `pyproject.toml` and `uv.lock` for uv-based dependency management. The original dependency list was converted from `requirements.txt`.
 
 ```text
 pandas
@@ -76,32 +76,33 @@ nbconvert
 statsmodels
 ```
 
-No `pyproject.toml` or `environment.yml` file was detected.
-
 ## Reproduction Steps
 
 1. Place the project workbook in the expected local `data/` location. The raw workbook is not tracked in Git.
-2. Create and activate a Python virtual environment:
+2. Install uv if needed, then sync the project environment:
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate
+   uv sync
    ```
 
-3. Install Python dependencies:
+3. Run the analysis notebook:
 
    ```bash
-   python -m pip install -r requirements.txt
+   uv run jupyter notebook notebooks/generate_public_health_summary_table.ipynb
    ```
 
-4. Run the analysis notebook:
-   - `notebooks/generate_public_health_summary_table.ipynb`
-5. Confirm that local generated tables and figures are written under ignored output paths such as `outputs/`, and that curated preview figures for the README/report are available under `docs/figures/`.
-6. Render the Quarto report:
+   To execute the notebook non-interactively without changing tracked outputs:
+
+   ```bash
+   uv run jupyter nbconvert --to notebook --execute notebooks/generate_public_health_summary_table.ipynb --output /tmp/public_health_summary_validation.ipynb
+   ```
+
+4. Confirm that local generated tables and figures are written under ignored output paths such as `outputs/`, and that curated preview figures for the README/report are available under `docs/figures/`.
+5. Render the Quarto report:
 
    ```bash
    mkdir -p _site
    quarto render reports/public_health_summary_report.qmd --output-dir ../_site
    ```
 
-7. Review the rendered report at `_site/public_health_summary_report.html`, or use the GitHub Actions workflow in `.github/workflows/publish-quarto.yml` for GitHub Pages deployment.
+6. Review the rendered report at `_site/public_health_summary_report.html`, or use the GitHub Actions workflow in `.github/workflows/publish-quarto.yml` for GitHub Pages deployment.

@@ -144,8 +144,40 @@ The repository provides the analysis code, report source, curated portfolio figu
 - Curated README preview figures are intentionally tracked under `docs/figures/`.
 - The Quarto report is deployed with GitHub Actions to GitHub Pages.
 - The notebook remains the main analysis workspace, while the Quarto report is the presentation layer.
+- Python dependencies are managed with `uv` using `pyproject.toml`, `uv.lock`, and Python 3.12.
 
 For complete environment and reproducibility details, see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+## Local Setup With uv
+
+Install [uv](https://docs.astral.sh/uv/) if it is not already available, then create or sync the project environment from the lockfile:
+
+```bash
+uv sync
+```
+
+The repository includes `.python-version` with Python 3.12. The local `.venv/` directory is ignored by Git and can be reused by uv.
+
+To run the main notebook:
+
+```bash
+uv run jupyter notebook notebooks/generate_public_health_summary_table.ipynb
+```
+
+To execute the notebook non-interactively without changing tracked outputs:
+
+```bash
+uv run jupyter nbconvert --to notebook --execute notebooks/generate_public_health_summary_table.ipynb --output /tmp/public_health_summary_validation.ipynb
+```
+
+To render the Quarto report locally:
+
+```bash
+mkdir -p _site
+quarto render reports/public_health_summary_report.qmd --output-dir ../_site
+```
+
+The Quarto report currently has code execution disabled and reuses generated figures and tables from the notebook workflow.
 
 ## Explore The Project
 
@@ -180,6 +212,8 @@ The repository is organized so reviewers can quickly separate the portfolio summ
 ├── reports/
 │   └── public_health_summary_report.qmd
 ├── src/
+├── pyproject.toml
+├── uv.lock
 ├── README.md
 └── requirements.txt
 ```

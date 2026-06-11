@@ -1,11 +1,14 @@
 # Virtual environment
 .venv/
+venv/
+.uv-cache/
 
 # Jupyter
 **/.ipynb_checkpoints/
 
 # macOS
 .DS_Store
+._*
 
 # VSCode
 .vscode/
@@ -14,6 +17,22 @@
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Quarto
+.quarto/
+**/.quarto/
+**/*.quarto_ipynb
+_site/
+**/_site/
 
 # Raw data
 data/
